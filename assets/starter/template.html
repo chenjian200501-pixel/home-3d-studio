@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>住宅空间预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:#243f37;font:14px/1.55 system-ui,"PingFang SC",sans-serif;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}header,nav,footer,.row,.set,.pair{display:flex;align-items:center;gap:7px}header{padding:17px 3vw;border-bottom:1px solid #304d421e;background:#fcfbf7;justify-content:space-between}h1{font-size:21px;margin:0;font-weight:600;letter-spacing:.03em}h1:before{content:"";display:inline-block;width:12px;height:15px;border:2px solid #96603a;transform:skewY(-18deg);margin-right:13px;vertical-align:-1px}small,#sub,.muted{color:#64766e;font-size:12px}#sub{margin-left:15px}nav{border-radius:10px;background:#eeeae2;padding:4px}
+button,select{cursor:pointer;font:inherit;color:inherit;background:#fffefa;border:1px solid #25423a26;border-radius:7px;padding:8px 12px;min-height:38px}button:hover{border-color:#9eae98}button[aria-pressed=true]{background:#295247;color:white;border-color:#295247}button:disabled{opacity:.42;cursor:default}nav button{background:transparent;border:0;padding:7px 18px}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(294px,25vw,380px);min-height:0}#stage{position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse,#f8f7f0,#e8e6df)}canvas,#map{display:block;width:100%;height:100%;touch-action:none}#map{padding:44px 3% 58px;touch-action:auto}#map svg{width:100%;height:100%;display:block}#map [role=button]{cursor:pointer}aside{background:#fffefa;border-left:1px solid #304d421e;overflow:auto;padding:22px;scrollbar-width:thin}h2{font:600 19px/1.4 system-ui;margin:0 0 12px}h3{font-size:14px;margin:20px 0 9px}p{margin:8px 0 12px}.set{flex-wrap:wrap}.row,.pair{justify-content:space-between;width:100%;margin:6px 0}.row{padding:10px}.row span{font-size:12px;opacity:.82}.pair{padding:9px 0;border-bottom:1px solid #304d421e}#notice{position:absolute;top:15px;left:18px;font-size:13px;color:#54665f;background:#ffffffe8;padding:6px 11px;border-radius:8px;pointer-events:none}footer{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);padding:4px;background:#fffefaef;border:1px solid #304d4224;border-radius:10px;white-space:nowrap}footer button{border:0;background:transparent}#extra{margin-top:18px;border-top:1px solid #304d421e;padding-top:12px}.badge{display:block;color:#87552b;font-size:12px;margin-bottom:5px;letter-spacing:.1em}#info{max-width:65ex}.lamp[aria-pressed=true]{background:#f5e5c9;color:#764820;border-color:#ead2a8}input[type=range]{width:100%;accent-color:#295247}#error{padding:30px;position:absolute;inset:0;background:white;z-index:9}[hidden]{display:none!important}
+@media(max-width:800px),(max-aspect-ratio:11/10){main{grid-template-columns:1fr;grid-template-rows:57% minmax(0,1fr)}aside{border-top:1px solid #304d4220;padding:15px 16px 30px}header{padding:8px 11px}h1{font-size:16px}h1:before,#sub{display:none}nav{gap:0}nav button{padding:5px 8px;min-height:32px;font-size:13px}footer{bottom:8px;gap:2px}footer button{min-height:32px;padding:6px 10px;font-size:13px}#notice{font-size:11px;left:10px;top:9px}h2{font-size:17px;margin-bottom:7px}h3{margin-top:12px}.badge{display:none}}
+@media(max-height:490px) and (orientation:landscape){
+header{padding:5px 12px}nav button{padding:4px 10px;min-height:30px}#notice,#sub{display:none}
+footer{flex-direction:column;bottom:50%;left:7px;transform:translateY(50%);gap:3px;padding:3px}footer button{padding:5px 8px;min-height:30px;width:100%;font-size:12px}
+#map{padding:8px}aside{padding:14px}main{grid-template-columns:minmax(0,1fr) 263px;grid-template-rows:minmax(0,1fr)}}
+</style></head><body>
+<header><div class="set"><h1 id="title"></h1><span id="sub"></span></div><nav id="tabs"></nav></header>
+<main><section id="stage"><canvas id="view" aria-label="可旋转的三维户型"></canvas><div id="map" hidden></div>
+<div id="notice"></div><footer id="bar"><button id="reset">全屋</button><button id="top">俯视</button><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button></footer>
+<div id="error" hidden>未能加载模型。请在启用了 WebGL 2 的浏览器中打开，并检查控制台。</div>
+</section><aside><div id="info"></div><div id="extra"><small>尺寸单位为毫米。灯光与构件仅供方案比较，施工前请现场复尺。</small></div></aside></main>
+<!--license-->
+<script id="plan" type="application/json">/*plan*/</script>
+<script>window.addEventListener('error',()=>document.getElementById('error').hidden=false);</script>
+<script>/*viewer*/</script></body></html>

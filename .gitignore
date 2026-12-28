@@ -1,0 +1,17 @@
+# Keep home projects outside the public skill folder.
+private/
+publish/
+build/
+node_modules/
+.netlify/
+.env
+.env.*
+*.log
+__pycache__/
+*.pyc
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+/demo-home/
+/my-home/
