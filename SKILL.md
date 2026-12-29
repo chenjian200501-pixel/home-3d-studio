@@ -7,6 +7,12 @@ metadata:
 
 # Home 3D Studio 2.0
 
+## 选择入口
+
+用户想在线体验、扫码使用或只提供了一张户型图时，可直接给出[免安装网页版](https://home-3d-workshop.netlify.app/)和[工作室二维码](https://home-3d-workshop.netlify.app/studio-qr.png)。网页版支持只选户型图生成，视频和参考图选填。资料在浏览器里处理，刷新、关闭或重新生成前请下载结果。工作室二维码只打开工具首页。用户要分享某个住宅模型时，按下文的加密分享流程处理。
+
+用户已提供附件并要求代为建模时，优先按下面的本机流程直接完成。维护网页版请使用[完整仓库中的网页源码和说明](https://github.com/chenjian200501-pixel/home-3d-studio/tree/main/web)，只部署 `web/dist/`，与私人住宅展示站分开。
+
 ## 用附件新建模型
 
 收到建模请求和可读取的三类附件后，按[导入与复核](references/import.md)直接运行本地命令。用实际附件路径，不要求用户再上传一遍、手录全部尺寸或先写 `plan.json`。把工作目录建在技能包和公开仓库之外。

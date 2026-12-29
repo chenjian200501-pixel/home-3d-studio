@@ -1,20 +1,41 @@
 # Home 3D Studio 2.0
 
-把带尺寸的户型图、一段房屋实拍视频和装修参考图拖进本机工作室，点「生成三维模型」。生成后可以旋转查看全屋，放大单个房间，试开柜门、拉出抽屉，也可以切换灯光、查看插座位置。模型和配色都能继续改。
+用一张带尺寸的户型图生成可以旋转查看的三维住宅。放大房间，试开柜门、拉出抽屉，切换灯光，查看开关和插座。还可以用实拍视频核对现场，用装修参考图搭配颜色。
 
-**[下载 2.0 安装包](https://github.com/chenjian200501-pixel/home-3d-studio/releases/download/v2.0.0/home-3d-studio.zip)**　·　[离线交互示例](https://github.com/chenjian200501-pixel/home-3d-studio/releases/download/v2.0.0/home-3d-demo.html)　·　[三份样例素材](https://github.com/chenjian200501-pixel/home-3d-studio/releases/download/v2.0.0/home-3d-examples.zip)　·　[通用模型指令](docs/prompt.md)　·　[所有版本](https://github.com/chenjian200501-pixel/home-3d-studio/releases)
+**[在线体验 · 打开三维工作室](https://home-3d-workshop.netlify.app/)**　无需安装或登录。没有图纸时，点「用示例生成」即可试用。
 
-![本机上传页，分别选择带尺寸的户型图、房屋实拍视频和装修参考图](docs/studio.png)
+<a href="https://home-3d-workshop.netlify.app/"><img src="docs/studio-qr.png" width="172" height="172" alt="扫码打开 Home 3D Studio 在线工作室"></a>
 
-## 想先看看效果
+手机扫码或访问 <https://home-3d-workshop.netlify.app/>　·　[查看高清二维码](docs/studio-qr.png)
 
-下载上面的离线 HTML，用支持 WebGL 2 的浏览器打开，试试「户型」「开合」「灯控」「点位」。看示例无需安装。网页预览和样例包均使用虚构户型、合成的室内平移视频和配色示意图。
+## 第一次使用网页版
 
-![虚构住宅的三维草模，使用样例文件在本机生成](docs/preview.png)
+1. **选户型图。** 支持 JPG、PNG、WebP 和 PDF。多页 PDF 可在「图纸页码与尺寸」中指定页码。尽量选墙线清晰、摆正的单层平面图。
+2. **按需加资料。** 实拍视频和装修参考图都可以省略。视频推荐 H.264 编码的 MP4。参考图最多选 8 张。
+3. **点「生成三维模型」。** 在「核对与调整」中对照墙线、房间编号和图纸尺寸。读不到尺寸时可手填总宽、进深和层高，单位为毫米。按编号修改房间名称后，点「按调整重新生成」试排家具。
+4. **保存结果。** 下载「离线网页」可以继续旋转、开柜和试灯。后续要改模型就下载「可编辑工程 ZIP」。另有静态 GLB、点位表 CSV 和模型参数 JSON。
 
-## 在自己的电脑上生成
+**网页版在当前浏览器里处理资料，图纸、视频和照片不会上传到服务器。** 刷新、关页或重新生成前，请先保存要保留的版本。上面的链接和二维码只会打开工作室首页。想让家人看你的方案，可以把下载的离线网页单独发给他们。
 
-可以独立打开上传页，也可以让安装了 Skill 的 Agent 直接处理聊天附件。两种方式使用同一套建模脚本。
+[网页版使用与部署说明](web/README.md)　·　[网页版源码](web/)　·　[下载完整仓库源码](https://github.com/chenjian200501-pixel/home-3d-studio/archive/refs/heads/main.zip)
+
+![用虚构户型生成的交互式三维模型，包含客厅、卧室和书房](docs/preview.png)
+
+## 选择适合你的用法
+
+| 用法 | 需要准备什么 | 如何保留方案 |
+| --- | --- | --- |
+| [网页版](https://home-3d-workshop.netlify.app/) | 支持 WebGL 2 的浏览器与一张户型图，或直接试用示例 | 离开页面前下载文件 |
+| 本机工作室 | 安装下方运行环境，准备户型图、视频和参考图 | 每次生成都保存在本机，可以按任务编号重新打开 |
+| [Agent 技能](SKILL.md) | 让能读取附件并运行命令的 Agent 使用 Skill | 在私有工程内继续精修、校验和维护版本 |
+
+[下载本机版 Skill 2.0.0](https://github.com/chenjian200501-pixel/home-3d-studio/releases/download/v2.0.0/home-3d-studio.zip)　·　[离线交互示例](https://github.com/chenjian200501-pixel/home-3d-studio/releases/download/v2.0.0/home-3d-demo.html)　·　[三份样例素材](https://github.com/chenjian200501-pixel/home-3d-studio/releases/download/v2.0.0/home-3d-examples.zip)　·　[通用模型指令](docs/prompt.md)　·　[所有版本](https://github.com/chenjian200501-pixel/home-3d-studio/releases)
+
+## 安装和运行本机工作室
+
+想在自己的电脑上留存每次生成的版本，可以使用本机工作室。以下安装步骤仅用于本机版。要自行构建网页版，请看 [web/README.md](web/README.md)。
+
+![本机工作室的上传页，分别选择带尺寸的户型图、房屋实拍视频和装修参考图](docs/studio.png)
 
 ### 1. 准备运行环境
 
@@ -46,7 +67,7 @@ py -3 .\home-3d-studio\scripts\start.py .\my-home
 
 浏览器会自动打开。如果没有打开，复制终端打印的本机地址。点「用虚构样例体验」就能从三份内置素材重新生成模型。关闭服务时在终端按 Ctrl+C。下次运行同一条命令就能继续使用这个工作目录。
 
-### 3. 换成自己的资料
+### 3. 在本机版导入三类资料
 
 | 上传区 | 文件 | 实际用途 |
 | --- | --- | --- |
@@ -100,7 +121,7 @@ git clone https://github.com/chenjian200501-pixel/home-3d-studio.git (Join-Path 
 
 - **Claude Code** 可将解压后的文件夹放入 `~/.claude/skills/`，在会话中输入 `/home-3d-studio`。
 - **能读文件和运行命令的 Agent** 可以直接打开仓库，先读 [SKILL.md](SKILL.md)，再按任务选择对应的文档和脚本。使用时保留整个目录结构。
-- **只能对话的模型** 可以上传 [通用模型指令 Markdown](https://github.com/chenjian200501-pixel/home-3d-studio/releases/latest/download/home-3d-prompt.md)，再提供图纸和目标。模型可以给出设计、参数与代码。构建、测试和发布需要可执行环境。
+- **只能对话的模型** 可以上传 [通用模型指令 Markdown](docs/prompt.md)，再提供图纸和目标。模型可以给出设计、参数与代码。构建、测试和发布需要可执行环境。
 
 ## 直接复制给 Agent 的用法
 
@@ -135,7 +156,7 @@ npm run smoke
 
 每次修改后用新的 `build/index.html` 验收。开合检查只抽样检查指定的构件，多个活动件一起运动、安装公差等还需单独核实。
 
-### 运行测试
+### 运行本机版测试
 
 下载完整仓库后，从仓库根目录执行以下命令。假定已用 `scripts/start.py` 在同级创建了 `my-home`。其中两项集成测试需要环境变量 `HOME3D_NODE_MODULES` 指向已安装的 Node 依赖。
 
@@ -188,7 +209,9 @@ npm run build
 
 开合检查按 `against` 指定的对象抽样计算。未列出的障碍、多个活动件的组合和安装公差要另查。照明用于方案比较。拆改、承重、防水、配电和儿童防护需要现场专业人员复核。
 
-## 加密分享与版本维护
+## 单独分享住宅模型与维护版本
+
+要给家人或设计师发送某一套住宅的专属链接，可按下方步骤单独打包。在线工作室的二维码只用于打开工具。
 
 **真实住宅工程请放在独立的私有目录。** `plan.json`、HTML、GLB 和截图都能暴露户型。完整分享链接及二维码包含访问密钥，请仅交给指定接收人。
 
