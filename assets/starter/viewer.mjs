@@ -77,21 +77,48 @@ function svgMap(){
   };
   const [x,y,w,h]=[box.min.x*1000,box.min.z*1000,extent.x*1000,extent.z*1000],scale=Math.max(w,h)/7000;
   const svg=drawSVG(host,'svg',{viewBox:[x-280*scale,y-280*scale,w+560*scale,h+560*scale].join(' ')});
+  const roomText=[];
   for(const r of p.rooms){
     const [A,B,C,D]=r.bounds;
     drawSVG(svg,'rect',{x:A,y:B,width:C-A,height:D-B,fill:'#fffcf2',stroke:'#446052','stroke-width':28*scale});
-    drawSVG(svg,'text',{x:A+200*scale,y:D-260*scale,'font-size':230*scale,fill:'#777563'},r.name);
+    const size=Math.min(230*scale,(C-A)*.8/r.name.length,(D-B)*.2);
+    const label=drawSVG(svg,'text',{x:A+size*.75,y:D-size*1.1,'font-size':size,fill:'#777563'},r.name);
+    roomText.push(label.getBBox());
   }
   for(const o of p.parts){
     if(o.phase==='existing'||o.roof||o.at[2]<35||o.size[2]<145)continue;
     const [a,b]=o.at,[u,v]=o.size;
     drawSVG(svg,'rect',{x:a-u/2,y:b-v/2,width:u,height:v,fill:p.palette[o.mat],opacity:.32,stroke:'#867562','stroke-width':7*scale});
   }
+  // Keep real anchors for dimensions and wiring. Move crowded labels only.
+  const occupied=[], leaders=drawSVG(svg,'g',{'pointer-events':'none'}), markers=drawSVG(svg,'g',{});
+  function labelAt([a,b]){
+    for(let ring=0;ring<=12;ring++){
+      const steps=ring?12*ring:1, radius=ring*210*scale;
+      for(let i=0;i<steps;i++){
+        const angle=i*2*Math.PI/steps;
+        const u=a+radius*Math.cos(angle),v=b+radius*Math.sin(angle);
+        if(u<x-65*scale||u>x+w+65*scale||v<y-65*scale||v>y+h+65*scale)continue;
+        if(occupied.some(([l,t])=>Math.hypot(u-l,v-t)<398*scale))continue;
+        if(roomText.some(t=>Math.hypot(Math.max(0,t.x-u,u-t.x-t.width),
+            Math.max(0,t.y-v,v-t.y-t.height))<196*scale))continue;
+        return [u,v];
+      }
+    }
+    return [a,b];
+  }
   const dot=(at,name,fill,click,description)=>{
-    const g=drawSVG(svg,'g',{transform:'translate('+at[0]+' '+at[1]+')',role:'button',tabindex:0,'aria-label':description});
+    const [u,v]=labelAt(at);
+    occupied.push([u,v]);
+    if(u!==at[0]||v!==at[1]){
+      drawSVG(leaders,'line',{x1:at[0],y1:at[1],x2:u,y2:v,stroke:fill,'stroke-width':14*scale});
+      drawSVG(leaders,'circle',{cx:at[0],cy:at[1],r:32*scale,fill});
+    }
+    const g=drawSVG(markers,'g',{transform:'translate('+u+' '+v+')',role:'button',tabindex:0,'aria-label':description});
+    drawSVG(g,'title',{},description);
     g.onclick=click;g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();click()}};
     drawSVG(g,'circle',{r:177*scale,fill,stroke:'#fff','stroke-width':21*scale});
-    drawSVG(g,'text',{y:61*scale,fill:'white','font-size':170*scale,'text-anchor':'middle','font-weight':'bold'},name);
+    drawSVG(g,'text',{y:61*scale,fill:'white','font-size':Math.min(170,460/name.length)*scale,'text-anchor':'middle','font-weight':'bold'},name);
   };
   if(tab==='power'){
     for(const o of p.outlets)dot(o.at,o.id,focus===o.id?'#a65932':'#375850',()=>{focus=o.id;sync()},o.name);
@@ -99,6 +126,7 @@ function svgMap(){
     for(const s of p.stations)for(const k of s.keys)if(!focus||k===focus)for(const f of p.circuits.find(c=>c.id===k).fixtures){
       drawSVG(svg,'line',{x1:s.at[0],y1:s.at[1],x2:f[0],y2:f[1],stroke:'#437260','stroke-width':20*scale,'stroke-dasharray':(55*scale)+' '+(38*scale)});
     }
+    svg.append(leaders,markers);
     for(const c of p.circuits)for(const f of c.fixtures)dot(f,levels[c.id]?'亮':'关',levels[c.id]?'#bb702d':'#78827a',()=>toggle(c.id),c.name);
     for(const s of p.stations)dot(s.at,s.id,'#2a5349',()=>{const b=document.querySelector('[data-station="'+s.id+'"]');b?.scrollIntoView({block:'nearest'});b?.querySelector('button')?.focus()},s.name);
   }
@@ -113,7 +141,7 @@ function sync(){
   const oldScroll=board.parentElement.scrollTop;
   $('tabs').replaceChildren();
   for(const [key,name] of Object.entries(tabs))button($('tabs'),name,()=>goto(key),tab===key).dataset.tab=key;
-  $('notice').textContent=map?(showLights?'虚线表示联控 · 点灯试开关':'点编号查看用途和安装高度'):(activeRoom?p.rooms.find(r=>r.id===activeRoom).name+' · ':'')+'拖动旋转 · 双指缩放';
+  $('notice').textContent=map?(showLights?'虚线表示联控 · 实线引出标记':'点编号看高度 · 实线指向点位'):(activeRoom?p.rooms.find(r=>r.id===activeRoom).name+' · ':'')+'拖动旋转 · 双指缩放';
   view.hidden=$('bar').hidden=map;$('map').hidden=!map;
   $('top').setAttribute('aria-pressed',top);
   home.refresh({phase,section:true,ceilingLights:showLights,levels:showLights?levels:{}});

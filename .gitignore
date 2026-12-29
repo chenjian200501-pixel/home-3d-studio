@@ -15,3 +15,5 @@ __pycache__/
 Thumbs.db
 /demo-home/
 /my-home/
+.venv/
+studio-data/

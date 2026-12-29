@@ -4,9 +4,12 @@ import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 import { makeHome } from './geometry.mjs';
 import { validate } from './check.mjs';
 const read=f=>fs.readFileSync(f,'utf8');
-const p=JSON.parse(read('plan.json'));
+const job=process.argv[2];
+if(job!==undefined&&!/^[0-9a-f]{24}$/.test(job))throw Error('Invalid job ID');
+const base=job?'private/jobs/'+job+'/':'';
+const p=JSON.parse(read(base+'plan.json'));
 const report=validate(p);
-const out='build';
+const out=base+'build';
 fs.mkdirSync(out,{recursive:true});
 if(fs.lstatSync(out).isSymbolicLink())throw Error('build 不能是符号链接');
 const write=(f,data)=>{

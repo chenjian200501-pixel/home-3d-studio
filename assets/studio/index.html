@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="session" content="__SESSION__">
+<title>Home 3D Studio · 住宅三维工作室</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/ui/style.css">
+<script src="/ui/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/" aria-label="Home 3D Studio 首页">
+<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 11 20 2l17 9v18L20 38 3 29zM3 11l17 9 17-9M20 20v18"/><path d="M11 33V16l17-9" stroke="#b8794a"/></svg>
+Home 3D Studio <small>2.0</small></a>
+<span id="local">仅在本机处理</span>
+</div></header>
+<main class="wrap">
+<div id="alert" role="alert" hidden></div>
+<section id="intake">
+<div class="hero">
+<div><p class="eyebrow">住宅三维工作室</p>
+<h1>从户型图到交互式住宅模型</h1>
+<p>上传图纸、实拍视频和参考图，生成可以旋转、开柜和试灯的三维初稿。</p>
+<button class="text" id="demo" type="button">用虚构样例体验 <span>↗</span></button></div>
+<svg class="draft" viewBox="0 0 360 195" aria-hidden="true">
+<g stroke="#bcc8bf" stroke-width=".85" fill="none" stroke-dasharray="4 4"><path d="M14 101 182 186 342 104M24 66 197 155 337 81M166 14v67M43 70v47M309 91v33M184 158v36"/></g>
+<g stroke="#426558" stroke-linejoin="round" stroke-width="1.6">
+<path fill="#b2c6b9" d="M43 76v11l141 72 125-64V84L183 145Z"/>
+<path fill="#f8f6ef" d="m43 76 123-62 143 70-125 65Z"/>
+<path fill="#d8e3d8" d="M43 76v-9l123-62v9zM166 5l143 70v9L166 14z"/>
+<path fill="#f2dfc9" d="m138 73 55-28 33 16-55 29zM57 77l45-22 26 13-45 23z"/>
+<path fill="#93ad9e" d="M109 48v-9l37 19 56-28v9l-56 28zM157 81v-9l19 10 55-28v9l-55 28z"/>
+<path fill="#e5eae0" d="M232 49v11l-54 28v-12zM278 69v24l-10 5V75zM178 76l-22-11v11l22 12z"/>
+<path fill="#eddac2" d="m124 99 33-16 42 21-33 17zM233 96l32-16 18 9-32 16z"/>
+<path fill="#9db4a7" d="m145 109 38 19 25-13v10l-25 13-38-19zM43 76v-9l48 25v9zM113 111v-9l71 37 25-13v10l-25 13zM236 122v-10l73-37v9z"/>
+<path stroke="#b8794a" stroke-width="1.1" d="M31 103l141 72M31 98v10M172 170v10M201 174l120-62M201 169v10M321 107v10"/></g>
+</svg></div>
+<form id="upload">
+<div class="cards">
+<label class="drop" data-kind="floor">
+<input type="file" name="floor" accept=".png,.jpg,.jpeg,.webp,.pdf" required>
+<b>01</b><strong>带尺寸的户型图</strong>
+<span class="art"><svg viewBox="0 0 76 58"><path d="M12 13h53v39H12zM12 32h14m7 0h9V13m0 16h11m6 0h6M26 32a7 7 0 0 0 7 7v-7"/><path class="detail" d="M12 2v6m0-3h53m0-3v6M4 13h4m-2 0v39m-2 0h4"/></svg></span>
+<span class="choose">＋ 选择图纸</span><span class="note">PDF 或图片 · 60 MB 以内</span>
+</label>
+<label class="drop" data-kind="video">
+<input type="file" name="video" accept=".mp4,.mov,.webm,.mkv,.avi,.m4v" required>
+<b>02</b><strong>房屋实拍视频</strong>
+<span class="art"><svg viewBox="0 0 76 58"><rect x="7" y="8" width="62" height="42" rx="5"/><path d="M8 17h61M8 41h61M18 8v9m13-9v9m14-9v9m13-9v9M18 41v9m13-9v9m14-9v9m13-9v9"/><path class="detail" fill="#f1decd" d="m33 22 12 7-12 7z"/></svg></span>
+<span class="choose">＋ 选择视频</span><span class="note">MP4、MOV 等 · 600 MB 以内</span>
+</label>
+<label class="drop" data-kind="reference">
+<input type="file" name="reference" accept=".jpg,.jpeg,.png,.webp" multiple required>
+<b>03</b><strong>装修参考图</strong>
+<span class="art"><svg viewBox="0 0 76 58"><rect x="17" y="6" width="52" height="38" rx="3"/><path d="M10 15v36h51M17 39l15-16 10 10 9-8 18 16"/><circle class="detail" cx="54" cy="16" r="4" fill="#f1decd"/></svg></span>
+<span class="choose">＋ 选择图片</span><span class="note">1 至 8 张 · 每张 20 MB 以内</span>
+</label>
+</div>
+<details id="params"><summary>图纸页码与尺寸 <span>可选，单位为毫米</span></summary>
+<div class="grid">
+<label>PDF 页码<input name="page" type="number" min="1" max="100000" value="1"></label>
+<label>外墙总宽<input name="width" type="number" min="500" max="100000" placeholder="自动识别"></label>
+<label>进深<input name="height" type="number" min="500" max="100000" placeholder="自动识别"></label>
+<label>层高<input name="ceiling" type="number" min="1900" max="6000" value="2700"></label>
+</div>
+<p>尺寸以外墙外缘为准。读不到总尺寸时，先按长边 10 米估算。生成后可改尺寸和房间用途。</p></details>
+<div class="row"><div class="sub">可将文件拖到对应区域。图片支持 JPG、PNG 和 WebP。<br>建议使用摆正的单户平面图，墙线与背景对比越清晰越好。</div>
+<button type="submit" class="primary">生成三维模型 <span>→</span></button></div>
+</form>
+</section>
+<section id="busy" hidden aria-live="polite"><p class="eyebrow">正在本机建模</p>
+<h1 id="phase">读取资料</h1><progress max="7" value="1"></progress><p>完成后会自动打开预览，请保留当前窗口。</p></section>
+<section id="result" hidden>
+<div class="row top"><div><h1>三维预览</h1><p id="stats"></p></div><div class="links"><a href="/">新建模型</a><button id="review" class="secondary">核对与调整 ↓</button><a class="primary" id="open" target="_blank" rel="noopener">独立打开 ↗</a></div></div>
+<p id="verify"></p>
+<iframe title="交互式三维模型" id="viewer" allowfullscreen></iframe>
+<div class="row files"><strong>保存到本机</strong><div class="links">
+<a data-file="index.html">离线网页</a><a data-file="model.glb">模型 GLB</a><a data-file="points.csv">点位表 CSV</a><a data-file="plan.json">模型参数</a><a data-file="project.zip">可编辑工程 ZIP</a>
+</div></div>
+<h2 id="adjust">核对与调整</h2>
+<div class="review-grid">
+<article><h3>户型与房间编号</h3>
+<p>橙线为墙体，青框为可布置的矩形区域。点击图片查看大图。</p>
+<a id="floor-img" target="_blank" rel="noopener"><img alt="墙线与净空示意"></a></article>
+<article><h3>实拍与配色</h3>
+<p id="clip"></p><a id="video-img" target="_blank" rel="noopener"><img alt="视频关键帧"></a>
+<div id="palette"></div><p id="colors"></p></article>
+</div>
+<ul id="warnings"></ul>
+<form id="refine">
+<div class="grid">
+<label>外墙总宽 · mm<input name="width" type="number" min="500" max="100000" required></label>
+<label>进深 · mm<input name="height" type="number" min="500" max="100000" required></label>
+<label>层高 · mm<input name="ceiling" type="number" min="1900" max="6000" required></label>
+</div>
+<label>按上图编号填写房间用途，用逗号分开<input name="names" maxlength="500" autocomplete="off"></label>
+<div class="row"><div class="sub">重新生成会另存一版，原来的模型仍保留在本机。<br>尺寸调整会整体缩放平面。单面墙或开口可在工程的 plan.json 中细调。</div>
+<button type="submit" class="primary">按调整重新生成 →</button></div></form>
+</section>
+<footer>生成结果和识别预览保存在本机工程的 private/jobs 目录。原始上传副本处理后删除。模型仅供方案讨论，施工前请现场复尺。</footer>
+</main>
+</body>
+</html>

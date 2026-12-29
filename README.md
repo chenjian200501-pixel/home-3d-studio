@@ -1,23 +1,69 @@
-# Home 3D Studio · 住宅三维设计与发布
+# Home 3D Studio 2.0
 
-把户型图、定制柜图纸和现场视频交给 AI Agent，和它一起搭建能在手机、电脑上操作的住宅模型。你可以在网页里试开柜门、拉出抽屉，或从书桌旁关掉在门口打开的灯。
+把带尺寸的户型图、一段房屋实拍视频和装修参考图拖进本机工作室，点「生成三维模型」。生成后可以旋转查看全屋，放大单个房间，试开柜门、拉出抽屉，也可以切换灯光、查看插座位置。模型和配色都能继续改。
 
-**[下载 Skill](https://github.com/chenjian200501-pixel/home-3d-studio/releases/latest/download/home-3d-studio.zip)**　·　[下载离线交互示例](https://github.com/chenjian200501-pixel/home-3d-studio/releases/latest/download/home-3d-demo.html)　·　[通用模型指令](docs/prompt.md)　·　[所有版本](https://github.com/chenjian200501-pixel/home-3d-studio/releases)
+**[下载 2.0 安装包](https://github.com/chenjian200501-pixel/home-3d-studio/releases/download/v2.0.0/home-3d-studio.zip)**　·　[离线交互示例](https://github.com/chenjian200501-pixel/home-3d-studio/releases/download/v2.0.0/home-3d-demo.html)　·　[三份样例素材](https://github.com/chenjian200501-pixel/home-3d-studio/releases/download/v2.0.0/home-3d-examples.zip)　·　[通用模型指令](docs/prompt.md)　·　[所有版本](https://github.com/chenjian200501-pixel/home-3d-studio/releases)
 
-![虚构两室样例中，书柜双门和抽屉已经打开，右侧可以控制沙发、背柜和窗帘](docs/preview.png)
+![本机上传页，分别选择带尺寸的户型图、房屋实拍视频和装修参考图](docs/studio.png)
 
-## 先试一试
+## 想先看看效果
 
-下载上面的 HTML 文件，用支持 WebGL 2 的浏览器打开。示例只有一间起居室和一间书房，布局与尺寸都是虚构的。无需安装开发工具，也无需登录。
+下载上面的离线 HTML，用支持 WebGL 2 的浏览器打开，试试「户型」「开合」「灯控」「点位」。看示例无需安装。网页预览和样例包均使用虚构户型、合成的室内平移视频和配色示意图。
 
-| 想看什么 | 在页面里怎么操作 |
+![虚构住宅的三维草模，使用样例文件在本机生成](docs/preview.png)
+
+## 在自己的电脑上生成
+
+可以独立打开上传页，也可以让安装了 Skill 的 Agent 直接处理聊天附件。两种方式使用同一套建模脚本。
+
+### 1. 准备运行环境
+
+需要 Python 3.10 或更新版本、Node.js 22 或更新版本、npm 和 FFmpeg（含 ffprobe）。导入 PDF 需要 Poppler 的 pdftoppm。建议安装 Tesseract 和英文语言包来读取毫米标注。要尝试识别中文房名，再安装简体中文语言包。
+
+| 系统 | 常用安装方法 |
 | --- | --- |
-| 改造前后的区别 | 选「户型」，切换「交付现状」和「改造方案」。拖动旋转，点击房间放大 |
-| 柜门和抽屉 | 选「开合」，打开书柜左右门、拉出底部抽屉，再点「全部复位」 |
-| 两处控制同一盏灯 | 选「灯控」→「看联控」，先选「全关」，在 C 面板开书桌灯，再用 D 面板关灯 |
-| 插座位置和高度 | 选「点位」，点平面图上的编号查看用途、数量和面板中心高度 |
+| macOS，已安装 Homebrew | `brew install python node ffmpeg poppler tesseract tesseract-lang` |
+| Debian / Ubuntu | `sudo apt install python3 python3-venv ffmpeg poppler-utils tesseract-ocr tesseract-ocr-eng tesseract-ocr-chi-sim`，另装 Node.js 22+ 和 npm |
+| Windows | 安装 Python 3、Node.js 22+ 和 FFmpeg，将它们的可执行文件目录加入 PATH。按需安装 Poppler 和 Tesseract，重开 PowerShell |
 
-## 安装 Skill
+首次启动会在新工程目录里用 pip 和 npm 安装依赖，需要联网或已有缓存。上传页只监听本机的 `127.0.0.1`。建模无需云端 API 或密钥。
+
+### 2. 启动上传页
+
+解压安装包，打开终端，进入能看到 `home-3d-studio` 文件夹的上一级目录。第一次使用请选一个还不存在的工作目录，放在技能目录之外。
+
+**macOS / Linux**
+
+```sh
+python3 home-3d-studio/scripts/start.py ./my-home
+```
+
+**Windows PowerShell**
+
+```powershell
+py -3 .\home-3d-studio\scripts\start.py .\my-home
+```
+
+浏览器会自动打开。如果没有打开，复制终端打印的本机地址。点「用虚构样例体验」就能从三份内置素材重新生成模型。关闭服务时在终端按 Ctrl+C。下次运行同一条命令就能继续使用这个工作目录。
+
+### 3. 换成自己的资料
+
+| 上传区 | 文件 | 实际用途 |
+| --- | --- | --- |
+| 带尺寸的户型图 | 一张 PNG、JPG、WebP 或一份 PDF，最多 60 MB | 识别横纵墙线、缺口、房间净空和外墙总尺寸。优先选摆正的浅底深墙平面图 |
+| 房屋实拍视频 | 一段 MP4、MOV、M4V、WebM、MKV 或 AVI，最多 600 MB | 抽取带时间点的关键帧，估计画面明暗和冷暖，用于现状地面示意色和补光建议 |
+| 装修参考图 | 1 至 8 张 JPG、PNG 或 WebP，每张最多 20 MB | 提取墙面、深浅木色、布艺与点缀色。多张图片会综合取色 |
+
+1. 分别拖入三类文件。多页 PDF 展开「图纸页码与尺寸」，选有完整墙体和尺寸的平面图页。尽量裁掉大图框、图签和相邻户型。吊顶定位图和柜体立面可以留给 Agent 精修时参考。
+2. 点「生成三维模型」。图边毫米数字缺失或读不清时，系统会按已知单边推算另一边。两边都未知时先按长边 10 米估算。默认层高为 2700 毫米。
+3. 打开「核对与调整」。对照原图检查橙色墙线、青色净空框、房间编号和实拍画面。输入外墙总宽、进深、层高和房间用途，点「按调整重新生成」。旧版会保留。房名会影响家具，例如把卧室改成书房会尝试布置书桌、座椅和书柜。
+4. 保存「离线网页」和「可编辑工程 ZIP」。想导入其他三维软件可下载静态 GLB。灯具、开关和插座另有 CSV。重新启动后，在同一工程的本机地址后加 `?job=任务编号` 可返回该版，编号就是 `private/jobs/` 里的 24 位文件夹名。
+
+**先确认比例和墙线，再看家具。** 常见房名会尝试从图中读取，其余按面积和形状建议。异形房间只取内部矩形区域试放家具，空间不足会跳过部分物件。斜墙、弧墙、宽开口、细双线墙和复杂家具线容易漏识别。视频不能直接给出准确的梁高、窗位或照度，参考图也只用于配色。生成结果用于讨论方案，施工前仍需复尺。
+
+原始上传副本在任务处理结束后清理。带图纸和视频内容的预览、报告及模型留在本地 `my-home/private/jobs/`。下载的工程包不含原始附件和识别预览，但模型本身会暴露户型。若不希望住宅资料进入在线聊天平台，请使用本机页面。
+
+## 在 Agent 中安装和使用 Skill
 
 ### Codex
 
@@ -46,6 +92,8 @@ New-Item -ItemType Directory -Force -Path $SkillsDir | Out-Null
 git clone https://github.com/chenjian200501-pixel/home-3d-studio.git (Join-Path $SkillsDir 'home-3d-studio')
 ```
 
+从旧版 ZIP 升级时，先把原技能目录移到技能目录之外留作备份，再放入新版。已有住宅工程请保留原目录。工作室初始化时会复制工具，升级后首次启动请给新版指定新工作目录。
+
 重新打开 Codex，在项目目录里新建会话，输入 `$home-3d-studio`。如果没有出现，检查解压后是否多套了一层目录。已经用 Git 安装的用户可以进入技能目录，确认本地改动已保存，再执行 `git pull --ff-only` 更新。
 
 ### 其他 Agent 和聊天模型
@@ -58,7 +106,13 @@ git clone https://github.com/chenjian200501-pixel/home-3d-studio.git (Join-Path 
 
 **第一次做自己的户型**
 
-> 使用 $home-3d-studio，核对我提供的户型图、柜体图和现场视频。把已确认的尺寸、推测值和待复尺项分开记录。保留现状，另建改造方案。先做客厅和书房，让我能开柜门、看插座、试灯，再扩展到全屋。只做本地预览。
+> 使用 $home-3d-studio，直接读取我上传的带尺寸户型图、实拍视频和装修参考图，在本机生成交互式三维模型。对照图纸和关键帧复核墙线与房间用途，标出估算尺寸，给我离线网页和可编辑工程。先不发布。
+
+Agent 可以直接用附件路径建模，无需用户在页面里再选一次文件。具体命令和复核方法见[导入与复核](references/import.md)。已安装到 Codex 的用户也可以直接启动上传页。
+
+```sh
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/home-3d-studio/scripts/start.py" ./my-home
+```
 
 **改动已有方案**
 
@@ -68,7 +122,28 @@ git clone https://github.com/chenjian200501-pixel/home-3d-studio.git (Join-Path 
 
 > 使用 $home-3d-studio，为这次改动制作脱敏加密包。保留原来的站址、密钥和二维码，核对本地文件与线上版本，先给我预检结果，暂不上传。
 
-## 从源码运行两室示例
+## 继续精修模型
+
+将下载的 `project.zip` 解压到新目录，进入其中的 `home/`，修改该目录里的 `plan.json`。工作室根目录的同名文件是手工教学样例。Skill 2.0 沿用版本 1 的[模型数据格式](references/model.md)。
+
+```sh
+npm ci
+npm run check
+npm run build
+npm run smoke
+```
+
+每次修改后用新的 `build/index.html` 验收。开合检查只抽样检查指定的构件，多个活动件一起运动、安装公差等还需单独核实。
+
+### 运行测试
+
+下载完整仓库后，从仓库根目录执行以下命令。假定已用 `scripts/start.py` 在同级创建了 `my-home`。其中两项集成测试需要环境变量 `HOME3D_NODE_MODULES` 指向已安装的 Node 依赖。
+
+```sh
+HOME3D_NODE_MODULES=../my-home/node_modules ../my-home/.venv/bin/python -m unittest discover -s tests -v
+```
+
+## 可选的手工建模两室示例
 
 准备 Python 3.10 或更高版本、Node.js 22 和 npm。以下命令在**技能目录外**创建独立工程。已下载 ZIP 的用户从解压目录的上一级开始，跳过第一行。Windows 可将 `python3` 换成 `py -3`。
 
@@ -99,7 +174,7 @@ npm run build
 
 脚本测试手机竖屏、横屏和桌面布局，把截图保存在 `private/test-*/`。请检查柜门开合、灯位连线和按钮有无遮挡。模拟视口只能覆盖部分真机使用情况。
 
-## 换成自己的房子
+### 缺少附件时手工整理证据
 
 1. 将有权使用的图纸、视频放在新工程的 `private/` 目录中。记录图纸版次、页码和拍摄位置。
 2. 按需抽取图纸和视频帧。PDF 需要 Poppler，视频需要 FFmpeg。只有一种资料时，删掉另一组参数。

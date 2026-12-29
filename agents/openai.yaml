@@ -1,4 +1,4 @@
 interface:
-  display_name: "住宅三维设计与发布"
-  short_description: "依据户型图和实拍搭建可交互的装修模型，复核尺寸、灯控并维护线上版本"
-  default_prompt: "用 $home-3d-studio 根据我的图纸和实拍制作可交互的住宅三维方案，先在本地验证。"
+  display_name: "住宅三维设计与发布 2.0"
+  short_description: "上传带尺寸的户型图、实拍视频和装修参考图，自动生成可交互的住宅三维草模"
+  default_prompt: "用 $home-3d-studio 直接读取我上传的户型图、实拍视频和装修参考图，在本地生成可交互的三维模型，附上可编辑工程并标明待复尺的位置。"
