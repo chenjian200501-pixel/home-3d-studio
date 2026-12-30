@@ -78,7 +78,7 @@ const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let template, saving=false;
 async function viewerTemplate(){
   if(!template){
-    const r=await fetch('/viewer.txt');
+    const r=await fetch('./viewer.txt');
     if(!r.ok)throw Error('三维预览组件加载失败，请检查网络后重试。');
     const html=await r.text();
     if(!html.includes('/*plan*/'))throw Error('三维预览组件不完整，请刷新后重试。');
@@ -164,7 +164,7 @@ function render(c){
   if(old)for(const url of old.urls)URL.revokeObjectURL(url);
 }
 async function sampleFile(name){
-  const response=await fetch('/demo/'+name);
+  const response=await fetch('./demo/'+name);
   if(!response.ok)throw Error('未能读取示例，请检查网络。');
   const blob=await response.blob();
   return new File([blob],name,{type:blob.type});

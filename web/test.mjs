@@ -3,6 +3,7 @@ import { once } from 'node:events';
 import { readFile, realpath } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { extname, join, sep } from 'node:path';
+import { unzipSync } from 'fflate';
 import { chromium } from 'playwright-core';
 
 const dist = await realpath('dist');
@@ -11,10 +12,12 @@ const types = {
   '.mjs': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png',
   '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.txt': 'text/plain; charset=utf-8'
 };
+const project = '/home-3d-studio/';
 const server = createServer(async (req, res) => {
   if (req.method !== 'GET') return res.writeHead(405).end();
   try {
-    const file = await realpath(join(dist, req.url === '/' ? 'index.html' : req.url));
+    const relative = req.url.slice(req.url.startsWith(project) ? project.length : 1);
+    const file = await realpath(join(dist, relative || 'index.html'));
     if (!file.startsWith(dist + sep)) return res.writeHead(403).end();
     const data = await readFile(file);
     res.setHeader('Content-Type', types[extname(file)] || 'application/octet-stream');
@@ -34,14 +37,15 @@ try {
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']
   });
   const context = await browser.newContext({ serviceWorkers: 'block' });
+  let prefix = '/';
   const errors = [];
   context.on('weberror', event => errors.push(event.error().message));
   context.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
   // Block unexpected traffic before it leaves the browser, including requests from popups.
   await context.route('**/*', route => {
     const req = route.request(), url = new URL(req.url());
-    if (url.origin === origin && req.method() === 'GET' && !url.search) return route.continue();
-    errors.push(req.method() + ' ' + url.origin);
+    if (url.origin === origin && url.pathname.startsWith(prefix) && req.method() === 'GET' && !url.search) return route.continue();
+    errors.push(req.method() + ' ' + url.href);
     return route.abort();
   });
   await context.routeWebSocket('**/*', socket => {
@@ -62,8 +66,19 @@ try {
   await generate('#demo', /8600 × 5600 mm.*虚构样例/);
   assert.match(await page.innerText('#stats'), /^3 个房间/);
 
+  // Pages must work under a project directory, including links back to the home screen.
+  prefix = project;
+  const base = origin + prefix;
+  await page.goto(base);
+  assert.equal(await page.locator('.brand').evaluate(el => el.href), base);
+  const [qr] = await Promise.all([page.waitForEvent('download'), page.click('a[download]')]);
+  assert.deepEqual(await readFile(await qr.path()), await readFile(join(dist, 'studio-qr.png')));
+  await generate('#demo', /8600 × 5600 mm.*虚构样例/);
+  await page.getByRole('link', { name: '重新选图' }).click();
+  await page.waitForSelector('#upload:visible');
+  assert.equal(page.url(), base);
+
   // Import the same synthetic files through the form, without the demo's preset dimensions.
-  await page.goto(origin);
   for (const [field, file] of Object.entries({ floor: 'floor.png', video: 'tour.mp4', reference: 'warm.jpg' })) {
     await page.locator('input[name=' + field + ']').setInputFiles(join(dist, 'demo', file));
   }
@@ -89,9 +104,14 @@ try {
   const plan = JSON.parse(await readFile(await download.path(), 'utf8'));
   assert.deepEqual(plan.rooms.map(r => r.name), ['起居室', '书房', '主卧']);
   assert.ok(plan.parts.some(p => p.mat === 'wall' && p.size[0] === 8840 && p.size[2] === 2840));
+  const [archive] = await Promise.all([page.waitForEvent('download'), page.click('[data-file="project.zip"]')]);
+  const files = unzipSync(await readFile(await archive.path()));
+  assert.deepEqual(JSON.parse(new TextDecoder().decode(files['home/plan.json'])), plan);
+  assert.equal(new TextDecoder().decode(files['home/build/model.glb'].slice(0, 4)), 'glTF');
+  assert.ok(files['home/build/index.html']?.length && files['home/build/points.csv']?.length);
   await context.close();
   assert.deepEqual(errors, []);
-  console.log('通过。示例、文件导入、自动读数、调整重建、模型交互和参数下载均正常，网络请求仅含本地 GET。');
+  console.log('通过。根目录和项目子目录示例、文件导入、自动读数、调整重建、模型交互、二维码和工程下载均正常，网络请求仅含本地 GET。');
 } finally {
   server.close();
   await browser?.close();

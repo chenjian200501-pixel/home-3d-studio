@@ -5,15 +5,15 @@ const sheet=(w,h)=>{
   g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
   return c;
 };
-const asset=path=>new URL(path,location.origin).href;
+const asset=path=>new URL(path,document.baseURI).href;
 async function toCanvas(file,page) {
   if(/\.pdf$/i.test(file.name)){
     let task,pdf;
     try {
-      const lib=await import('/pdf/pdf.min.mjs');
-      lib.GlobalWorkerOptions.workerSrc=asset('/pdf/pdf.worker.min.mjs');
+      const lib=await import(asset('./pdf/pdf.min.js'));
+      lib.GlobalWorkerOptions.workerSrc=asset('./pdf/pdf.worker.min.js');
       task=lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,enableXfa:false,
-        wasmUrl:asset('/pdf/wasm/'),standardFontDataUrl:asset('/pdf/standard_fonts/'),cMapUrl:asset('/pdf/cmaps/'),cMapPacked:true,maxImageSize:48000000});
+        wasmUrl:asset('./pdf/wasm/'),standardFontDataUrl:asset('./pdf/standard_fonts/'),cMapUrl:asset('./pdf/cmaps/'),cMapPacked:true,maxImageSize:48000000});
       pdf=await task.promise;
       if(page>pdf.numPages)throw Error('这份 PDF 共 '+pdf.numPages+' 页，请重新选择页码。');
       const source=await pdf.getPage(page), natural=source.getViewport({scale:1});
@@ -171,8 +171,8 @@ export async function readDrawing(file,opts,control){
       const ocrLib=await import('tesseract.js');const {createWorker}=ocrLib.default||ocrLib;
       if(stopped)throw Error('skip');
       instance=await createWorker('eng',1,{
-        workerPath:asset('/ocr/worker.js'),corePath:asset('/ocr/core.js'),
-        langPath:asset('/ocr'),workerBlobURL:false,cacheMethod:'none',errorHandler:()=>{}
+        workerPath:asset('./ocr/worker.js'),corePath:asset('./ocr/core.js'),
+        langPath:asset('./ocr'),workerBlobURL:false,cacheMethod:'none',errorHandler:()=>{}
       });
       if(stopped){instance.terminate();throw Error('skip');}
       return instance;

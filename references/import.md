@@ -2,7 +2,7 @@
 
 ## 选择网页版或本机版
 
-想直接在浏览器中试用，可打开[在线工作室](https://home-3d-workshop.netlify.app/)，或使用[网站二维码](https://home-3d-workshop.netlify.app/studio-qr.png)。网页版只需户型图，视频和参考图选填。离开页面或重新生成前先下载模型。以下命令、三类文件要求和任务编号仅用于本机版。
+想直接在浏览器中试用，可打开 [GitHub Pages 版](https://chenjian200501-pixel.github.io/home-3d-studio/)（[二维码](https://chenjian200501-pixel.github.io/home-3d-studio/studio-qr.png)）或 [Netlify 版](https://home-3d-workshop.netlify.app/)（[二维码](https://home-3d-workshop.netlify.app/studio-qr.png)）。网页版只需户型图，视频和参考图选填。离开页面或重新生成前先下载模型。以下命令、三类文件要求和任务编号仅用于本机版。
 
 ## 选择资料
 

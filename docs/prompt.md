@@ -1,6 +1,6 @@
 # Home 3D Studio 2.0 · 通用模型指令
 
-把这份指令和带尺寸的户型图、实拍视频、装修参考图一起交给模型。通过本机脚本自动建模需要能读取文件、运行命令的 Agent 和完整的 Home 3D Studio 2.0。尚未安装时可附上 `home-3d-studio.zip`。如果不想把住宅资料发送到聊天平台，可直接打开[免安装网页版](https://home-3d-workshop.netlify.app/)或[扫码试用](https://home-3d-workshop.netlify.app/studio-qr.png)。网页只需一张户型图就能生成，视频与参考图选填。资料在当前浏览器中处理，离开页面前请先下载结果。
+把这份指令和带尺寸的户型图、实拍视频、装修参考图一起交给模型。通过本机脚本自动建模需要能读取文件、运行命令的 Agent 和完整的 Home 3D Studio 2.0。尚未安装时可附上 `home-3d-studio.zip`。如果不想把住宅资料发送到聊天平台，可直接打开 [GitHub Pages 版](https://chenjian200501-pixel.github.io/home-3d-studio/)（[二维码](https://chenjian200501-pixel.github.io/home-3d-studio/studio-qr.png)）或 [Netlify 版](https://home-3d-workshop.netlify.app/)（[二维码](https://home-3d-workshop.netlify.app/studio-qr.png)）。网页只需一张户型图就能生成，视频与参考图选填。资料在当前浏览器中处理，离开页面前请先下载结果。
 
 ## 启动示例
 

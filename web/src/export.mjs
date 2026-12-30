@@ -13,7 +13,7 @@ export async function glb(plan) {
   }
 }
 export async function project(files) {
-  const response=await fetch('/starter.zip');
+  const response=await fetch('./starter.zip');
   if(!response.ok)throw Error('未能加载工程模板，请重试。');
   const bundle=unzipSync(new Uint8Array(await response.arrayBuffer()));
   for(const f of ['index.html','points.csv','model.glb','plan.json']){

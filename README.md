@@ -2,11 +2,14 @@
 
 用一张带尺寸的户型图生成可以旋转查看的三维住宅。放大房间，试开柜门、拉出抽屉，切换灯光，查看开关和插座。还可以用实拍视频核对现场，用装修参考图搭配颜色。
 
-**[在线体验 · 打开三维工作室](https://home-3d-workshop.netlify.app/)**　无需安装或登录。没有图纸时，点「用示例生成」即可试用。
+## 在线体验
 
-<a href="https://home-3d-workshop.netlify.app/"><img src="docs/studio-qr.png" width="172" height="172" alt="扫码打开 Home 3D Studio 在线工作室"></a>
+点击下方链接或用手机扫码，无需安装或登录。两个入口都能生成模型，一个打开慢时，可以换另一个。没有图纸也可以点「用示例生成」。
 
-手机扫码或访问 <https://home-3d-workshop.netlify.app/>　·　[查看高清二维码](docs/studio-qr.png)
+| [打开 GitHub Pages 版](https://chenjian200501-pixel.github.io/home-3d-studio/) | [打开 Netlify 版](https://home-3d-workshop.netlify.app/) |
+| :---: | :---: |
+| <a href="https://chenjian200501-pixel.github.io/home-3d-studio/"><img src="docs/github-pages-qr.png" width="150" height="150" alt="扫码打开 GitHub Pages 版三维工作室"></a> | <a href="https://home-3d-workshop.netlify.app/"><img src="docs/studio-qr.png" width="150" height="150" alt="扫码打开 Netlify 版三维工作室"></a> |
+| [高清二维码](docs/github-pages-qr.png) | [高清二维码](docs/studio-qr.png) |
 
 ## 第一次使用网页版
 
@@ -15,7 +18,7 @@
 3. **点「生成三维模型」。** 在「核对与调整」中对照墙线、房间编号和图纸尺寸。读不到尺寸时可手填总宽、进深和层高，单位为毫米。按编号修改房间名称后，点「按调整重新生成」试排家具。
 4. **保存结果。** 下载「离线网页」可以继续旋转、开柜和试灯。后续要改模型就下载「可编辑工程 ZIP」。另有静态 GLB、点位表 CSV 和模型参数 JSON。
 
-**网页版在当前浏览器里处理资料，图纸、视频和照片不会上传到服务器。** 刷新、关页或重新生成前，请先保存要保留的版本。上面的链接和二维码只会打开工作室首页。想让家人看你的方案，可以把下载的离线网页单独发给他们。
+**网页版在当前浏览器里处理资料，图纸、视频和照片不会上传到服务器。** 两个站点之间不会同步方案。切换站点、刷新、关页或重新生成前，请先下载要保留的版本。上面的链接和二维码只会打开工作室首页。想让家人看你的方案，可以把下载的离线网页单独发给他们。
 
 [网页版使用与部署说明](web/README.md)　·　[网页版源码](web/)　·　[下载完整仓库源码](https://github.com/chenjian200501-pixel/home-3d-studio/archive/refs/heads/main.zip)
 
@@ -25,7 +28,7 @@
 
 | 用法 | 需要准备什么 | 如何保留方案 |
 | --- | --- | --- |
-| [网页版](https://home-3d-workshop.netlify.app/) | 支持 WebGL 2 的浏览器与一张户型图，或直接试用示例 | 离开页面前下载文件 |
+| 网页版 · [GitHub Pages](https://chenjian200501-pixel.github.io/home-3d-studio/) / [Netlify](https://home-3d-workshop.netlify.app/) | 支持 WebGL 2 的浏览器与一张户型图，或直接试用示例 | 离开页面前下载文件 |
 | 本机工作室 | 安装下方运行环境，准备户型图、视频和参考图 | 每次生成都保存在本机，可以按任务编号重新打开 |
 | [Agent 技能](SKILL.md) | 让能读取附件并运行命令的 Agent 使用 Skill | 在私有工程内继续精修、校验和维护版本 |
 
